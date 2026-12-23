@@ -1,5 +1,6 @@
-/* SPDX-License-Identifier: GPL-3.0-or-later */
-/* Copyright © 2026 Inkdex */
+// SPDX-FileCopyrightText: 2026 The Inkdex maintainers
+//
+// SPDX-License-Identifier: AGPL-3.0-or-later
 
 import {
   type Chapter,
@@ -16,9 +17,9 @@ import {
 } from "@paperback/types";
 import { type SearchFilterValue } from "@paperback/types/lib/compat/0.8";
 import type { Cheerio, CheerioAPI } from "cheerio";
-import { Element } from "domhandler"; // Import Element from domhandler
+import type { Element } from "domhandler"; // Import Element from domhandler
 
-import { Mangabox } from "./main";
+import type { Mangabox } from "./main";
 
 export class MangaboxParser {
   async parseMangaDetails($: CheerioAPI, mangaId: string, source: Mangabox): Promise<SourceManga> {
@@ -355,7 +356,7 @@ export class MangaboxParser {
     if (match) {
       const [, numStr, unit] = match;
       const number = Number(numStr);
-      return new Date(Date.now() - number * timeUnits[unit]);
+      return new Date(Date.now() - number * timeUnits[unit!]!);
     }
 
     return new Date(date);
