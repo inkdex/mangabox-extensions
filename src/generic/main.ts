@@ -2,7 +2,6 @@
 //
 // SPDX-License-Identifier: AGPL-3.0-or-later
 
-import type { PaperbackInterceptor } from "@paperback/types";
 import {
   BasicRateLimiter,
   type Chapter,
@@ -15,6 +14,7 @@ import {
   type ExtensionImpl,
   DiscoverSectionType,
   type PagedResults,
+  type PaperbackInterceptor,
   type SearchQuery,
   type SearchResultItem,
   type SourceManga,
